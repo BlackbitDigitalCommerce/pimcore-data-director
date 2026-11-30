@@ -261,7 +261,7 @@ The objects to be used can be restricted with the `SQL condition`. You can acces
 
 To create raw data from Pimcore objects you can enter a [data query selector](#data-query-selectors).
 
-#### Importing data from Pimcore reports (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)
+#### Importing data from Pimcore reports
 
 You can use [Pimcore custom reports](https://pimcore.com/docs/pimcore/current/Development_Documentation/Tools_and_Features/Custom_Reports.html) as import source. Just select the report which you want to import data from, select which columns of the report to use and you are done.
 
@@ -330,7 +330,7 @@ This bundle ships with a grid operator `Data Query Selector` to use [data query 
 
 All the grid columns can then be directly exported as CSV, JSON, XML without creating a dataport first (in the background an ad-hoc dataport will be automatically created).
 
-(<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3) Another option is to create a dataport manually and choose `grid configuration` as source type. The raw data fields of such a dataport cannot be changed but get dynamically fetched from the configured saved grid configuration. So when the grid configuration gets changed, automatically also the raw data fields of the dataport get changed. In attribute mapping you can then define the export format as for usual [object-based imports](#exporting-data-from-pimcore-objects).
+Another option is to create a dataport manually and choose `grid configuration` as source type. The raw data fields of such a dataport cannot be changed but get dynamically fetched from the configured saved grid configuration. So when the grid configuration gets changed, automatically also the raw data fields of the dataport get changed. In attribute mapping you can then define the export format as for usual [object-based imports](#exporting-data-from-pimcore-objects).
 
 #### Importing data from filesystem
 
@@ -397,9 +397,9 @@ Raw data fields define which data shall be extracted from the import resource. Y
 | Excel                                                                                                                                                                                                 | Column name or column heading                    |
 | Fixed-length Files                                                                                                                                                                                    | Field length                                     |
 | Pimcore objects                                                                                                                                                                                       | [Data query selector](#data-query-selectors)     |
-| Pimcore reports (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)            | Report column names                              |
+| Pimcore reports            | Report column names                              |
 | Object wizards (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)             | Individual form fields                           |
-| Pimcore Grid configuration (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3) | Dynamic field selection via grid configuration   |
+| Pimcore Grid configuration | Dynamic field selection via grid configuration   |
 | Files                                                                                                                                                                                                 | CLI commands                                     |
 
 ### Define order of import
@@ -1231,7 +1231,7 @@ public function myListener(ElementEventInterface $e) {
 
 As the callback functions are normal PHP code, you can call any PHP classes which exist in your project. But beware that one of the main 
 
-### Dependency graphs (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)
+### Dependency graphs
 
 When a certain field gets changed by multiple dataports it can be difficult to keep track of all the dependencies. In this case it might be helpful to visualize all the dataports which use a certain field. This can be accessed by clicking the field name in the attribute mapping panel, the result looks like this:
 
@@ -2157,7 +2157,7 @@ The endpoint to retrieve the full configuration of a dataport is
 
 This will return the full configuration as JSON, similar to the definition files in `<Pimcore-Root>/var/bundles/BlackbitDataDirector/` folder, see [deployment](#deployment).
 
-## Object Preview (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)
+## Object Preview
 
 Pimcore supports a [preview tab](https://pimcore.com/docs/pimcore/current/Development_Documentation/Objects/Object_Classes/Class_Settings/Preview.html) in the object editing panel. This feature can be combined with a Data Director export. The export can create an HTML document which can be shown in the preview panel of the currently opened object. To achieve this, you have to enter `@DataDirectorPreview` in the field `General Settings` > `Preview Generator Class or Service Name` of your data object class. Afterwards when you open a data object of this class you will immediately see the out-of-the-box `Default Preview` available which shows the current object's data as known from the [versions panel](https://pimcore.com/docs/pimcore/current/Development_Documentation/Tools_and_Features/Versioning.html). But the real cool feature is when you create a [Pimcore-based dataport](#import-result-callback--result-document-generation) which generates an HTML document. You can use `o_id='{{ id }}'` as SQL condition and then add the desired raw data fields and generate the desired output in the [result callback function](
 #import-result-callback--result-document-generation).
