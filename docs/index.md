@@ -398,7 +398,7 @@ Raw data fields define which data shall be extracted from the import resource. Y
 | Fixed-length Files                                                                                                                                                                                    | Field length                                     |
 | Pimcore objects                                                                                                                                                                                       | [Data query selector](#data-query-selectors)     |
 | Pimcore reports            | Report column names                              |
-| Object wizards (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)             | Individual form fields                           |
+| Object wizards             | Individual form fields                           |
 | Pimcore Grid configuration | Dynamic field selection via grid configuration   |
 | Files                                                                                                                                                                                                 | CLI commands                                     |
 
@@ -1928,7 +1928,7 @@ For all dataport runs which do not get started manually from Pimcore backend (e.
 
 This bundle also supports [elements-at/ProcessManager](https://github.com/elements-at/ProcessManager). With this bundle you can execute import jobs at certain times - like cronjobs but you can config those within the Pimcore GUI. Another advantage of the Process Manager is that you can configure *logging channels*. You can define which error levels shall be logged to which output channels. For example you can create a separate log file only for your imports (so they do not get mixed with the normal Pimcore log) or you can specify to get *notified via email* when critical errors happen during an import.
 
-## Notifications (<img src="https://www.readmecodegen.com/api/social-icon?name=warning&amp;size=16&amp;color=%23ef4444" alt="warning" style="vertical-align:middle" /> Classic UI only, v3)
+## Notifications
 
 Whenever there is an error during a dataport run which did not get started with the `--force` flag, all users who are allowed to configure the dataport get notified via email. You can limit the recipients by configuring `Error notification recipients` in the dataport settings.
 
