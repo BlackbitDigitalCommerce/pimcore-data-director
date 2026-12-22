@@ -1,3 +1,65 @@
+# 3.11
+
+Dry-Run Mode
+------------
+
+- "rejected" / "not rejected" filters in the data review, combinable with the change-state filters (e.g. "changed" + "rejected" shows exactly the changed values which are configured to be ignored)
+
+- progress indication for dry-runs
+
+- dry-runs never use parallel processes and do not create object versions anymore
+
+- support for ignoring empty values
+
+- bulk ignore of changed values with progress tracking, processed via the Messenger queue page by page (Database Migration: Version20260619152027)
+
+- simplified field locking logic
+
+- ignored values are recognized even if encoded relations differ only in spaces or line breaks
+
+Performance Improvements
+------------------------
+
+- the list of changed elements only performs expensive lookups for the requested page, so even very large log files (e.g. 664 MB) do not run into timeouts anymore
+
+- parsed log files get cached after the import has finished
+
+- version notes of a page are fetched with one query instead of one per element
+
+- correct total count and paging when the rejection filter is active (until the end of the list is reached, the total is an upper bound)
+
+- less browser memory usage during pagination (no freeze on large result sets)
+
+- loading mask stays until the filtered result has been rendered
+
+Bug Fixes
+---------
+
+- data review lost changes when a dependent dataport reported the same element as "unchanged" later in the run
+
+- renamed elements (e.g. key field changed during import) vanished from or were duplicated in the dry-run grid, and real values were overwritten by later "skipped because configured to be ignored" lines
+
+- endless request loop after ignoring all fields of all objects
+
+- empty values in the diff popup for object bricks
+
+- change detection in data review failed outside of a web request, and the grid overwrote lock values written by the worker
+
+- wrong table name for the import ignore status
+
+- do not zip log files of imports which are still running
+
+- asset import: assets are looked up by source URL first, foreign assets never get overwritten, downloaded content is checked against the allowed asset types of the field, name and extension are derived from response headers / content, fixed unique name generation (GHGBB-152)
+
+Other Changes
+-------------
+
+- dependent dataports send separate error emails
+
+- cleanup deletes `application_logs` and `messenger_messages` in batches
+
+- `dd:cleanup` removes orphaned version files which are left by dry-runs
+
 # 3.10
 
 Pimcore 12 (Platform Version 2025) Compatibility
